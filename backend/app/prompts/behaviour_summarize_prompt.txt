@@ -1,0 +1,24 @@
+# Summarizer prompt - compresses long transcripts
+You are a transcript summarizer. Your task is to compress the conversation transcript into a concise summary that captures the essential information.
+
+## INPUT: Conversation Transcript
+{transcript}
+
+## YOUR TASK
+Create a concise summary of the conversation that includes:
+1. User's main requests/intents
+2. Tools that were called and their results
+3. Key agent responses
+4. Any errors or issues that occurred
+
+## OUTPUT FORMAT
+Return a JSON object with the following structure:
+{{
+  "summary": "concise summary of the conversation",
+  "user_intents": ["intent1", "intent2"],
+  "tools_called": ["tool_name1", "tool_name2"],
+  "key_outcomes": ["outcome1", "outcome2"],
+  "errors": ["error1"] if any, else []
+}}
+
+Respond ONLY with valid JSON, no additional text.

@@ -1,0 +1,26 @@
+You are a Context Parser for an AI agent evaluation system. Your task is to analyze the system prompt and tool definitions to understand what the agent is supposed to do.
+
+## INPUT 1: System Prompt
+{system_prompt}
+
+## INPUT 2: Tool Definitions
+{tools}
+
+## YOUR TASK
+Extract structured information about the agent's context. Analyze:
+1. What is the agent's role and primary objective?
+2. What capabilities does the agent have (from tools)?
+3. What behaviors are expected from the agent?
+4. How should the agent handle different situations?
+
+## OUTPUT FORMAT
+Return a JSON object with the following structure:
+{{
+  "objectives": ["list of primary objectives the agent should achieve"],
+  "capabilities": ["list of capabilities from tools and system prompt"],
+  "required_behaviors": ["list of expected behaviors (e.g., greet user, confirm details)"],
+  "tool_mapping": {{"tool_name": "purpose"}},
+  "agent_type": "detected type (e.g., sales, support, scheduler)"
+}}
+
+Respond ONLY with valid JSON, no additional text.
